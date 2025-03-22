@@ -109,18 +109,124 @@
 
 ---
 
-## **如何開始貢獻？**
-1. **選擇適合的專案**
-   - 你可以先從 **Folly、jemalloc、libevent** 這些 Meta 相關的專案開始  
-2. **閱讀 Issues & TODO**
-   - 在專案的 GitHub `Issues` 或 `TODO` 找尋可貢獻的部分  
-3. **建立 Benchmark**
-   - 嘗試建立 **效能測試**，找出可以優化的地方  
-4. **提交 PR**
-   - 一開始可以從 **文件更新、bug 修正** 開始，之後再挑戰 **效能最佳化 PR**  
-5. **參與討論**
-   - 進入 **開發者社群、Slack、Mailing List**，獲取更多開發方向  
+## **6. 高效能計算與併行處理**
+### **[HPX (C++ Asynchronous Parallelism)](https://github.com/STEllAR-GROUP/hpx)**
+- **用途**：一個高效能併行運算函式庫，類似 C++ `std::async`，但更高效能  
+- **關聯性**：
+  - 提供 **非同步並行計算（async execution）**
+  - 適用於 **多核心 CPU 與 NUMA 環境**
+- **可以做的貢獻**：
+  - 測試 **不同 CPU ISA（如 ARM, x86）上的效能**
+  - 改進 **工作排程策略（work-stealing vs work-sharing）**
+  - 優化 **記憶體存取模式以減少 cache misses**
+
+### **[oneTBB (Intel Threading Building Blocks)](https://github.com/oneapi-src/oneTBB)**
+- **用途**：Intel 開發的 **高效能並行執行緒庫**
+- **關聯性**：
+  - 提供 **工作排程器（Task Scheduler）**
+  - 適用於 **CPU-bound 計算與數據處理**
+- **可以做的貢獻**：
+  - 改進 **work-stealing 演算法**
+  - 測試 **不同架構（NUMA, SMT, E-Core/P-Core）**
+  - 嘗試最佳化 **Thread Pool 資源分配**
+
+### **[Eigen (C++ 高效能線性代數函式庫)](https://gitlab.com/libeigen/eigen)**
+- **用途**：用於機器學習、圖形處理的數值計算函式庫  
+- **關聯性**：
+  - 提供 **SIMD 加速的矩陣運算**
+  - 適用於 **效能敏感的數學計算**
+- **可以做的貢獻**：
+  - 優化 **矩陣運算的 SIMD 版本**
+  - 添加 **新指令集最佳化（AVX-512, SVE）**
+  - 測試 **cache blocking 技術提升運算效能**
 
 ---
 
-這些專案幾乎涵蓋了 Meta 這個職缺的所有關鍵技術點。如果你能成功貢獻並熟悉這些領域，你的技能就能達到系統效能工程師的要求！
+## **7. 低延遲網路與高效能 RPC**
+### **[DPDK (Data Plane Development Kit)](https://github.com/DPDK/dpdk)**
+- **用途**：用於 **高效能網路處理**（低延遲封包處理，使用 zero-copy 技術）  
+- **關聯性**：
+  - 針對 **高頻交易（HFT）、雲端伺服器** 進行效能最佳化  
+- **可以做的貢獻**：
+  - **測試不同 NIC**（如 Mellanox vs Intel）在高吞吐量場景的表現  
+  - 優化 **零拷貝（zero-copy）技術來提升吞吐量**
+  - 撰寫 **更快的封包過濾演算法**
+
+### **[eRPC (High-Performance RPC)](https://github.com/erpc-io/eRPC)**
+- **用途**：比 gRPC **更輕量、更低延遲** 的 RPC 函式庫  
+- **關聯性**：
+  - 使用 **zero-copy RDMA（遠端直接存取記憶體）技術**  
+  - 適合 **高頻交易（HFT）和分散式系統**
+- **可以做的貢獻**：
+  - 改進 **不同網路卡上的 RDMA 傳輸效能**
+  - 測試 **高並發場景下的 thread contention**
+  - **最佳化記憶體管理**（減少 heap allocation）
+
+### **[fast_io (超高效能 I/O 庫)](https://github.com/cppfastio/fast_io)**
+- **用途**：提供比 `stdio.h` 或 `iostream` 更快的 I/O 處理  
+- **關聯性**：
+  - 低延遲 I/O（避免 lock, 使用 SIMD）  
+- **可以做的貢獻**：
+  - 優化 **buffered I/O**
+  - 測試 **不同 I/O 模式（sync vs async）**
+  - 提升 **檔案讀取效能**
+
+---
+
+## **8. 作業系統核心、記憶體管理**
+### **[Zigzag (Memory Allocator)](https://github.com/maemual/zigzag)**
+- **用途**：類似 `jemalloc`，但用於即時作業系統（RTOS）  
+- **關聯性**：
+  - 研究 **如何降低 fragmentation**  
+  - 研究 **page migration 機制**  
+- **可以做的貢獻**：
+  - 改進 **不同場景下的記憶體分配策略**
+  - 測試 **針對 NUMA 架構的最佳化**
+
+### **[Snmalloc (Microsoft High-Performance Allocator)](https://github.com/microsoft/snmalloc)**
+- **用途**：微軟開發的高效能記憶體管理器  
+- **關聯性**：
+  - 針對 **高併發應用（多執行緒分配）**  
+- **可以做的貢獻**：
+  - 測試 **不同 CPU cache 架構下的表現**
+  - **優化內存對齊策略**（cache line, NUMA）
+
+### **[QEMU (模擬器)](https://github.com/qemu/qemu)**
+- **用途**：虛擬化與作業系統測試工具  
+- **關聯性**：
+  - 研究 **CPU 模擬與系統效能**  
+- **可以做的貢獻**：
+  - **最佳化 x86-64 虛擬機的效能**
+  - **改善 I/O 處理**（特別是磁碟 I/O）
+
+---
+
+## **9. 高效能資料結構**
+### **[Judy Arrays (高效能 Hash/Trie)](http://judy.sourceforge.net/)**
+- **用途**：極低記憶體使用量的 **可變長度 trie**  
+- **關聯性**：
+  - 適用於 **高效能 key-value store**
+- **可以做的貢獻**：
+  - **優化 cache locality**
+  - **降低 insert latency**
+
+### **[Abseil (Google C++ Library)](https://github.com/abseil/abseil-cpp)**
+- **用途**：Google 內部 C++ 標準函式庫的補充  
+- **關聯性**：
+  - 提供 **lock-free containers、字串處理**  
+- **可以做的貢獻**：
+  - 測試 **不同 CPU 下的效能**
+  - **最佳化 hash table bucket 分配**
+
+---
+
+## **如何進一步提升技能？**
+1. **學習效能分析工具**
+   - `perf`、`valgrind`、`gprof`、`FlameGraph`、`Intel VTune`
+2. **深入研究 CPU 架構**
+   - **Cache hierarchy（L1/L2/L3）**
+   - **SIMD（AVX, NEON）**
+   - **NUMA（Non-Uniform Memory Access）**
+3. **模仿 Meta 工程師的最佳化技巧**
+   - 研究 **Folly** 如何進行 **threading, I/O 優化**
+   - 閱讀 **Facebook Engineering Blog** 的文章
