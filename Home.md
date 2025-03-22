@@ -3,7 +3,7 @@
 ---
 
 ## **1. 記憶體管理與效能最佳化**
-### 🔹 **[[jemalloc](https://github.com/jemalloc/jemalloc)](https://github.com/jemalloc/jemalloc)**
+### **[jemalloc](https://github.com/jemalloc/jemalloc)**
 - **用途**：高效能記憶體配置器（比 `malloc` 效能更佳）
 - **關聯性**：這類技術與 Meta 的伺服器效能優化密切相關  
 - **可以做的貢獻**：
@@ -11,14 +11,14 @@
   - **最佳化特定場景**（如 NUMA-aware allocation）
   - **測試效能改進**（撰寫基準測試）
 
-### 🔹 **[[TCMalloc (Google's Memory Allocator)](https://github.com/google/tcmalloc)](https://github.com/google/tcmalloc)**
+### **[TCMalloc (Google's Memory Allocator)](https://github.com/google/tcmalloc)**
 - **用途**：Google 使用的高效能 `malloc` 取代方案
 - **可以做的貢獻**：
   - 研究如何讓它更適合大規模應用
   - 測試其 **效能特性（fragmentation, multithreading）**
   - 嘗試對比 **jemalloc vs tcmalloc** 並改進測試方法
 
-### 🔹 **[[mimalloc (Microsoft)](https://github.com/microsoft/mimalloc)](https://github.com/microsoft/mimalloc)**
+### **[mimalloc (Microsoft)](https://github.com/microsoft/mimalloc)**
 - **用途**：微軟開發的極致高效能記憶體分配器
 - **可以做的貢獻**：
   - 改進 **多執行緒分配策略**
@@ -28,21 +28,21 @@
 ---
 
 ## **2. 高效能並行處理與執行緒調度**
-### 🔹 **[[Folly (Meta)](https://github.com/facebook/folly)](https://github.com/facebook/folly)**
+### **[Folly (Meta)](https://github.com/facebook/folly)**
 - **用途**：Meta 內部使用的 C++ 高效能函式庫，包含記憶體管理、執行緒池、I/O、lock-free 結構等
 - **可以做的貢獻**：
   - 研究 `folly::ConcurrentHashMap` 的 **lock-free 實現**
   - 測試 **並行工作排程（WorkQueue）**
   - **最佳化** `folly::Future` 的效能
 
-### 🔹 **[[concurrentqueue (moodycamel)](https://github.com/cameron314/concurrentqueue)](https://github.com/cameron314/concurrentqueue)**
+### **[concurrentqueue (moodycamel)](https://github.com/cameron314/concurrentqueue)**
 - **用途**：高效能的無鎖佇列（lock-free queue）
 - **可以做的貢獻**：
   - 嘗試用 **SIMD、cache alignment** 提升效能
   - 測試 **不同 CPU 架構上的行為**
   - 撰寫 **更高效的 pop/push 版本**
 
-### 🔹 **[[Highway (Google SIMD)](https://github.com/google/highway)](https://github.com/google/highway)**
+### **[Highway (Google SIMD)](https://github.com/google/highway)**
 - **用途**：Google 的跨架構 SIMD 庫
 - **可以做的貢獻**：
   - 研究如何在不同 ISA（AVX2, NEON）上最佳化
@@ -52,21 +52,21 @@
 ---
 
 ## **3. 高效能 I/O 與網路**
-### 🔹 **[[libevent](https://github.com/libevent/libevent)](https://github.com/libevent/libevent)**
+### **[libevent](https://github.com/libevent/libevent)**
 - **用途**：高效能事件驅動 I/O（底層使用 `epoll/kqueue`）
 - **可以做的貢獻**：
   - 測試 **`epoll` vs `io_uring` 效能**
   - 改進 **高併發場景下的 CPU 負載**
   - **優化 timer 精度**
 
-### 🔹 **[[libuv](https://github.com/libuv/libuv)](https://github.com/libuv/libuv)**
+### **[libuv](https://github.com/libuv/libuv)**
 - **用途**：Node.js 的 I/O 庫，提供 **非同步 I/O、執行緒池**
 - **可以做的貢獻**：
   - 測試 **不同平台（Linux, Windows）的 I/O 差異**
   - 提升 **多執行緒工作池（thread pool）效能**
   - 研究 **如何更有效率管理網路 socket**
 
-### 🔹 **[[nghttp2 (HTTP/2)](https://github.com/nghttp2/nghttp2)](https://github.com/nghttp2/nghttp2)**
+### **[nghttp2 (HTTP/2)](https://github.com/nghttp2/nghttp2)**
 - **用途**：C++ HTTP/2 協定實作
 - **可以做的貢獻**：
   - 優化 **stream multiplexing** 以減少延遲
@@ -76,14 +76,14 @@
 ---
 
 ## **4. 分散式系統與 RPC**
-### 🔹 **[[gRPC (Google)](https://github.com/grpc/grpc)](https://github.com/grpc/grpc)**
+### **[gRPC (Google)](https://github.com/grpc/grpc)**
 - **用途**：高效能 RPC 框架
 - **可以做的貢獻**：
   - **分析 RPC 延遲來源**
   - 改進 **併發連線管理**
   - 測試 **不同序列化方式（protobuf vs flatbuffers）**
 
-### 🔹 **[[capnproto (Cap'n Proto)](https://github.com/capnproto/capnproto)](https://github.com/capnproto/capnproto)**
+### **[capnproto (Cap'n Proto)](https://github.com/capnproto/capnproto)**
 - **用途**：高效能序列化技術（比 Protobuf 更快）
 - **可以做的貢獻**：
   - **優化序列化/反序列化時間**
@@ -93,14 +93,14 @@
 ---
 
 ## **5. 作業系統與 Kernel**
-### 🔹 **[[Xv6 (MIT)](https://github.com/mit-pdos/xv6-public)](https://github.com/mit-pdos/xv6-public)**
+### **[Xv6 (MIT)](https://github.com/mit-pdos/xv6-public)**
 - **用途**：MIT 教學用的簡單作業系統
 - **可以做的貢獻**：
   - 嘗試 **最佳化排程器（scheduler）**
   - 測試 **記憶體管理策略**
   - 改進 **檔案系統效能**
 
-### 🔹 **[[Linux Kernel (Memory Management)](https://github.com/torvalds/linux/tree/master/mm)](https://github.com/torvalds/linux/tree/master/mm)**
+### **[Linux Kernel (Memory Management)](https://github.com/torvalds/linux/tree/master/mm)**
 - **用途**：Linux 核心記憶體管理
 - **可以做的貢獻**：
   - 分析 **Slab 分配器的效能**
